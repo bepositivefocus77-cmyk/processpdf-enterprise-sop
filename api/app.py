@@ -126,6 +126,10 @@ async def generate_sop(
     files: list[UploadFile] = File(...),
     topic: str = Form(""),
     query: str = Form("Convert into a standardized, step-by-step Enterprise SOP with prerequisites, tips, common mistakes, and verification steps."),
+    company_name: str = Form(""),
+    doc_id: str = Form(""),
+    doc_version: str = Form(""),
+    brand_color: str = Form(""),
 ) -> dict[str, Any]:
     if not files:
         raise HTTPException(status_code=400, detail="At least one document file is required.")
@@ -151,7 +155,8 @@ async def generate_sop(
 
     resolved_topic = topic.strip() or f"SOP Guide: {Path(saved_paths[0]).stem.split('_', 1)[-1]}"
     clean_query = query.strip()
-    hasher.update(f"|{resolved_topic}|{clean_query}".encode("utf-8"))
+    branding_sig = f"{company_name.strip()}|{doc_id.strip()}|{doc_version.strip()}|{brand_color.strip()}"
+    hasher.update(f"|{resolved_topic}|{clean_query}|{branding_sig}".encode("utf-8"))
     cache_key = f"doc:{hasher.hexdigest()}"
 
     cached = _get_cached_response(cache_key)
@@ -161,6 +166,7 @@ async def generate_sop(
 
     initial_state = {
         "source_type": "document",
+        "branding": {"company_name": company_name.strip(), "doc_id": doc_id.strip(), "doc_version": doc_version.strip(), "brand_color": brand_color.strip()},
         "file_paths": saved_paths,
         "topic": resolved_topic,
         "query": clean_query,
@@ -188,7 +194,8 @@ def generate_topic(payload: TopicRequest) -> dict[str, Any]:
     if not topic:
         raise HTTPException(status_code=400, detail="Topic cannot be empty.")
 
-    cache_key = "topic:" + hashlib.sha256(f"{topic.lower()}|{query.lower()}".encode("utf-8")).hexdigest()
+    branding_sig = f"{payload.company_name.strip().lower()}|{payload.doc_id.strip().lower()}|{payload.doc_version.strip().lower()}|{payload.brand_color.strip().lower()}"
+    cache_key = "topic:" + hashlib.sha256(f"{topic.lower()}|{query.lower()}|{branding_sig}".encode("utf-8")).hexdigest()
     cached = _get_cached_response(cache_key)
     if cached:
         logger.info("Cache hit for %s", cache_key)
@@ -196,6 +203,7 @@ def generate_topic(payload: TopicRequest) -> dict[str, Any]:
 
     initial_state = {
         "source_type": "topic",
+        "branding": {"company_name": payload.company_name.strip(), "doc_id": payload.doc_id.strip(), "doc_version": payload.doc_version.strip(), "brand_color": payload.brand_color.strip()},
         "file_paths": [],
         "topic": topic,
         "query": query,
@@ -312,3 +320,4 @@ def get_sample_pdf(filename: str, inline: bool = False) -> FileResponse:
             "Content-Security-Policy": "frame-ancestors 'self'",
         },
     )
+

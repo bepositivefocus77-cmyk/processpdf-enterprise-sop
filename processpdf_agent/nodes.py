@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 
 """
 
@@ -10,35 +10,35 @@ Pipeline:
 
     Source Input
 
-        ↓
+        â†“
 
     Planner
 
-        ↓
+        â†“
 
     Web Research
 
-        ↓
+        â†“
 
     Tutorial Writer
 
-        ↓
+        â†“
 
     Tutorial Quality
 
-        ↓
+        â†“
 
     Tutorial Refiner (if needed)
 
-        ↓
+        â†“
 
     Visual Agent
 
-        ↓
+        â†“
 
     Visual Generation
 
-        ↓
+        â†“
 
     PDF Builder
 
@@ -2380,8 +2380,12 @@ def pdf_builder_node(
     tutorial = dict(state.get("tutorial_json") or {})
     if state.get("source_type") == "document" or state.get("file_paths"):
         tutorial["_sop_mode"] = True
+        if state.get("branding"):
+            tutorial["_branding"] = state["branding"]
         tutorial["_source_files"] = [Path(p).name for p in (state.get("file_paths") or [])]
 
+    if state.get("branding"):
+        tutorial["_branding"] = state["branding"]
     image_paths = state.get("image_paths", {})
 
     topic = state.get("topic", "Tutorial")

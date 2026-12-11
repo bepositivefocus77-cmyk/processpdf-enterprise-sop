@@ -106,6 +106,27 @@
         <span id="progress-timer">0s</span>
       </div>
       <div class="bar-bg"><div id="bar-fill" class="bar-fill"></div></div>
+    <details style="margin-top:1rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:0.75rem 1rem;">
+      <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:#1e293b;">🎨 Custom Company Branding & Document Control (Optional)</summary>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0.75rem; margin-top:0.8rem;">
+        <div>
+          <label for="brand-company" style="margin-top:0; font-size:0.78rem;">Organization / Dept</label>
+          <input id="brand-company" type="text" placeholder="e.g., Acme Cloud Ops" style="padding:0.5rem 0.65rem; font-size:0.85rem;" />
+        </div>
+        <div>
+          <label for="brand-doc-id" style="margin-top:0; font-size:0.78rem;">Document ID</label>
+          <input id="brand-doc-id" type="text" placeholder="e.g., SOP-IT-001" style="padding:0.5rem 0.65rem; font-size:0.85rem;" />
+        </div>
+        <div>
+          <label for="brand-version" style="margin-top:0; font-size:0.78rem;">Version</label>
+          <input id="brand-version" type="text" placeholder="e.g., v1.0" style="padding:0.5rem 0.65rem; font-size:0.85rem;" />
+        </div>
+        <div>
+          <label for="brand-color" style="margin-top:0; font-size:0.78rem;">Brand Accent Color</label>
+          <input id="brand-color" type="color" value="#2563eb" style="height:36px; padding:2px 4px; cursor:pointer;" />
+        </div>
+      </div>
+    </details>
       <div class="stages">
         <div id="st-0" class="stage active">1. Parse & Plan</div>
         <div id="st-1" class="stage">2. Verify Sources</div>
@@ -347,6 +368,7 @@
   </script>
 </body>
 </html>
+
 
 
 
