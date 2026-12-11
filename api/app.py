@@ -217,16 +217,20 @@ def generate_topic(payload: TopicRequest) -> dict[str, Any]:
 
 
 @app.get("/api/v1/files/{filename}")
-def download_generated_pdf(filename: str) -> FileResponse:
+def download_generated_pdf(filename: str, inline: bool = False) -> FileResponse:
     safe_name = Path(filename).name
     target = Path(settings.assets_dir).resolve() / safe_name
     if not target.exists() or not target.is_file():
         raise HTTPException(status_code=404, detail="Generated PDF not found.")
 
+    disposition = "inline" if inline else "attachment"
     return FileResponse(
         path=str(target),
         media_type="application/pdf",
-        filename=safe_name,
+        headers={
+            "Content-Disposition": f'{disposition}; filename="{safe_name}"',
+            "Content-Security-Policy": "frame-ancestors 'self'",
+        },
     )
 
 
@@ -269,3 +273,4 @@ def clear_response_cache() -> dict[str, Any]:
     count = len(cache)
     _save_cache({})
     return {"status": "cleared", "entries_removed": count}
+

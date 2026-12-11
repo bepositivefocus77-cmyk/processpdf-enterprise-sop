@@ -277,7 +277,7 @@
 
     function previewPdf(url) {
       const frame = document.getElementById('pdf-preview');
-      frame.src = url;
+      frame.src = url + '?inline=1';
       frame.style.display = 'block';
     }
 
@@ -313,4 +313,5 @@
   </script>
 </body>
 </html>
+
 
