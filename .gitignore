@@ -1,0 +1,16 @@
+﻿.env
+.env.*
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+uploads/*
+outputs/*
+!uploads/.gitkeep
+!outputs/.gitkeep
+.DS_Store
+Thumbs.db
+processpdf_assets/*
+!processpdf_assets/.gitkeep
+output_diagrams/*
+!output_diagrams/.gitkeep

@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcessPDF Enterprise SOP & Training Platform</title>
+  <style>
+    :root { --primary: #2563eb; --primary-dark: #1d4ed8; --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; }
+    .container { max-width: 880px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    h1 { margin: 0; font-size: 1.55rem; color: #0f172a; }
+    .badge { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    p.sub { color: var(--muted); margin: 0 0 1.5rem 0; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #f8fafc; padding: 0.35rem; border-radius: 10px; border: 1px solid var(--border); }
+    .tab { flex: 1; padding: 0.65rem 1rem; border-radius: 8px; border: none; background: transparent; cursor: pointer; font-weight: 600; color: var(--muted); transition: all 0.15s; }
+    .tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37,99,235,0.25); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; margin-top: 1rem; }
+    .dropzone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 1.5rem; text-align: center; background: #f8fafc; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: #eff6ff; }
+    .dropzone p { margin: 0.25rem 0; color: #334155; font-weight: 500; }
+    .dropzone small { color: var(--muted); }
+    input[type="text"], textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; font-family: inherit; }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.8rem; cursor: pointer; color: #334155; }
+    .chip:hover { background: #e2e8f0; }
+    button.submit { margin-top: 1.35rem; width: 100%; background: var(--primary); color: #fff; border: none; padding: 0.85rem 1.5rem; border-radius: 10px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.15s; }
+    button.submit:hover { background: var(--primary-dark); }
+    button.submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    .progress-card { margin-top: 1.35rem; padding: 1.15rem; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); display: none; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b; }
+    .bar-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #2563eb, #3b82f6); transition: width 0.5s ease; }
+    .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-top: 0.75rem; font-size: 0.76rem; text-align: center; color: var(--muted); }
+    .stage.done { color: #16a34a; font-weight: 600; }
+    .stage.active { color: var(--primary); font-weight: 700; }
+    .status { margin-top: 1.25rem; padding: 1rem; border-radius: 10px; display: none; font-size: 0.95rem; }
+    .status.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status.success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    iframe { width: 100%; height: 560px; border: 1px solid #cbd5e1; border-radius: 10px; margin-top: 1rem; display: none; }
+    .history-wrap { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.85rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; }
+    .history-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>ProcessPDF Enterprise SOP & Training Platform</h1>
+      <span class="badge">Citation-Backed AI Engine</span>
+    </div>
+    <p class="sub">Transform internal documents into standardized SOPs or generate web-verified engineering guides with diagrams.</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('sop', this)">Document → Enterprise SOP</button>
+      <button class="tab" onclick="switchTab('topic', this)">Topic → Verified Guide</button>
+    </div>
+
+    <div id="panel-sop" class="panel active">
+      <label>Source Document(s)</label>
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('sop-files').click()">
+        <p id="drop-label">Drag & drop PDF, DOCX, TXT, or MD files here, or click to browse</p>
+        <small>Supports single or multi-document synthesis</small>
+        <input type="file" id="sop-files" multiple accept=".pdf,.docx,.txt,.md" style="display:none" onchange="updateFileLabel()" />
+      </div>
+      <label>SOP Title (Optional)</label>
+      <input type="text" id="sop-topic" placeholder="e.g., Employee IT Onboarding SOP: Corporate Wi-Fi Setup" />
+      <label>Formatting & Compliance Instructions</label>
+      <textarea id="sop-query" rows="2">Convert into a standardized, step-by-step Enterprise SOP with prerequisites, tips, common mistakes, and verification steps.</textarea>
+      <button class="submit" id="btn-sop" onclick="runSop()">Generate Enterprise SOP PDF</button>
+    </div>
+
+    <div id="panel-topic" class="panel">
+      <label>Technical Topic</label>
+      <input type="text" id="topic-name" placeholder="e.g., Setting up Two-Factor Authentication (2FA) and SSH Keys for GitHub" />
+      <div class="presets">
+        <span class="chip" onclick="setPreset('Setting up Two-Factor Authentication (2FA) and SSH Keys for GitHub')">GitHub 2FA & SSH</span>
+        <span class="chip" onclick="setPreset('Deploying a FastAPI Application with Docker and Gunicorn')">FastAPI + Docker</span>
+        <span class="chip" onclick="setPreset('AWS IAM Role and MFA Security Hardening Guide')">AWS IAM & MFA</span>
+        <span class="chip" onclick="setPreset('PostgreSQL Automated Backup and Point-in-Time Recovery SOP')">PostgreSQL Backup SOP</span>
+      </div>
+      <label>Focus & Audience Instructions</label>
+      <textarea id="topic-query" rows="2">Create a step-by-step developer onboarding guide with security best practices and troubleshooting tips</textarea>
+      <button class="submit" id="btn-topic" onclick="runTopic()">Generate Verified Guide PDF</button>
+    </div>
+
+    <div id="progress-card" class="progress-card">
+      <div class="progress-top">
+        <span id="progress-msg">Initializing pipeline...</span>
+        <span id="progress-timer">0s</span>
+      </div>
+      <div class="bar-bg"><div id="bar-fill" class="bar-fill"></div></div>
+      <div class="stages">
+        <div id="st-0" class="stage active">1. Parse & Plan</div>
+        <div id="st-1" class="stage">2. Verify Sources</div>
+        <div id="st-2" class="stage">3. Render Diagrams</div>
+        <div id="st-3" class="stage">4. Build PDF</div>
+      </div>
+    </div>
+
+    <div id="status-box" class="status"></div>
+    <iframe id="pdf-preview"></iframe>
+
+    <div class="history-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 style="margin:0; font-size:1.02rem; color:#334155;">Recent Generated PDFs</h3>
+        <button onclick="clearCache()" style="background:#f8fafc; border:1px solid #cbd5e1; color:#475569; padding:0.3rem 0.7rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">Clear Cache</button>
+      </div>
+      <div id="history-list" style="display:grid; gap:0.5rem;"></div>
+    </div>
+  </div>
+
+  <script>
+    let timerInterval = null;
+
+    function switchTab(mode, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + mode).classList.add('active');
+    }
+
+    function setPreset(title) {
+      document.getElementById('topic-name').value = title;
+    }
+
+    function updateFileLabel() {
+      const files = document.getElementById('sop-files').files;
+      const lbl = document.getElementById('drop-label');
+      lbl.textContent = files.length
+        ? Array.from(files).map(f => f.name).join(', ')
+        : 'Drag & drop PDF, DOCX, TXT, or MD files here, or click to browse';
+    }
+
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        document.getElementById('sop-files').files = e.dataTransfer.files;
+        updateFileLabel();
+      }
+    });
+
+    function startProgress() {
+      document.getElementById('status-box').style.display = 'none';
+      document.getElementById('pdf-preview').style.display = 'none';
+      const card = document.getElementById('progress-card');
+      card.style.display = 'block';
+      let sec = 0;
+      const messages = [
+        'Structuring learning objectives & step outline...',
+        'Cross-referencing official documentation & citations...',
+        'Generating workflow & architecture diagrams...',
+        'Compiling high-resolution ReportLab PDF...'
+      ];
+      const bar = document.getElementById('bar-fill');
+      const msg = document.getElementById('progress-msg');
+      const timer = document.getElementById('progress-timer');
+
+      function tick() {
+        timer.textContent = sec + 's';
+        const stageIdx = sec < 5 ? 0 : sec < 14 ? 1 : sec < 22 ? 2 : 3;
+        const pct = Math.min(92, 12 + sec * 3.2);
+        bar.style.width = pct + '%';
+        msg.textContent = messages[stageIdx];
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById('st-' + i);
+          el.className = 'stage' + (i < stageIdx ? ' done' : i === stageIdx ? ' active' : '');
+        }
+        sec++;
+      }
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function stopProgress(success) {
+      clearInterval(timerInterval);
+      if (success) {
+        document.getElementById('bar-fill').style.width = '100%';
+        for (let i = 0; i < 4; i++) document.getElementById('st-' + i).className = 'stage done';
+      }
+      setTimeout(() => { document.getElementById('progress-card').style.display = 'none'; }, 500);
+    }
+
+    function showStatus(msg, type) {
+      const box = document.getElementById('status-box');
+      box.style.display = 'block';
+      box.className = 'status ' + (type || '');
+      box.innerHTML = msg;
+    }
+
+    function handleSuccess(data) {
+      stopProgress(true);
+      const cacheBadge = data.cached ? ' <span style="background:#dcfce7;padding:2px 6px;border-radius:4px;font-size:0.78rem;">Instant Cache Hit</span>' : '';
+      showStatus(`Completed! <b>${data.pdf_filename}</b> (${data.step_count} steps)${cacheBadge} — <a href="${data.download_url}" target="_blank" style="font-weight:700;">Download PDF</a>`, 'success');
+      previewPdf(data.download_url);
+      loadHistory();
+    }
+
+    async function runSop() {
+      const files = document.getElementById('sop-files').files;
+      if (!files.length) { showStatus('Please select at least one file.', 'error'); return; }
+      const btn = document.getElementById('btn-sop');
+      btn.disabled = true;
+      startProgress();
+
+      const form = new FormData();
+      for (const f of files) form.append('files', f);
+      form.append('topic', document.getElementById('sop-topic').value);
+      form.append('query', document.getElementById('sop-query').value);
+
+      try {
+        const res = await fetch('/api/v1/generate-sop', { method: 'POST', body: form });
+        const data = await res.json();
+        if (!res.ok) throw new Error(JSON.stringify(data.detail || data));
+        handleSuccess(data);
+      } catch (err) {
+        stopProgress(false);
+        showStatus('Error: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runTopic() {
+      const topic = document.getElementById('topic-name').value.trim();
+      if (!topic) { showStatus('Please enter a topic.', 'error'); return; }
+      const btn = document.getElementById('btn-topic');
+      btn.disabled = true;
+      startProgress();
+
+      try {
+        const res = await fetch('/api/v1/generate-topic', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ topic, query: document.getElementById('topic-query').value })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(JSON.stringify(data.detail || data));
+        handleSuccess(data);
+      } catch (err) {
+        stopProgress(false);
+        showStatus('Error: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function loadHistory() {
+      try {
+        const res = await fetch('/api/v1/history');
+        const items = await res.json();
+        const box = document.getElementById('history-list');
+        if (!items.length) {
+          box.innerHTML = '<div style="color:#64748b;font-size:0.88rem;">No PDFs generated yet.</div>';
+          return;
+        }
+        box.innerHTML = items.map(it =>
+          `<div class="history-item">
+            <span class="history-name" title="${it.filename}">${it.filename} <small style="color:#64748b;">(${it.size_kb} KB)</small></span>
+            <span style="white-space:nowrap;">
+              <a href="#" onclick="previewPdf('${it.download_url}'); return false;" style="margin-right:0.85rem; color:#2563eb; text-decoration:none; font-weight:500;">Preview</a>
+              <a href="${it.download_url}" target="_blank" style="margin-right:0.85rem; color:#0f172a; font-weight:600; text-decoration:none;">Download</a>
+              <a href="#" onclick="deletePdf('${encodeURIComponent(it.filename)}'); return false;" style="color:#dc2626; text-decoration:none; font-weight:500;">Delete</a>
+            </span>
+          </div>`
+        ).join('');
+      } catch (e) {}
+    }
+
+    function previewPdf(url) {
+      const frame = document.getElementById('pdf-preview');
+      frame.src = url;
+      frame.style.display = 'block';
+    }
+
+        async function deletePdf(encodedName) {
+      const name = decodeURIComponent(encodedName);
+      if (!confirm(`Delete "${name}"?`)) return;
+      try {
+        const res = await fetch(`/api/v1/files/${encodedName}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Failed to delete file.');
+        const frame = document.getElementById('pdf-preview');
+        if (frame.src && decodeURIComponent(frame.src).endsWith(name)) {
+          frame.style.display = 'none';
+          frame.src = '';
+        }
+        showStatus(`Deleted <b>${name}</b>.`, 'success');
+        loadHistory();
+      } catch (err) {
+        showStatus('Error: ' + err.message, 'error');
+      }
+    }
+
+    async function clearCache() {
+      try {
+        const res = await fetch('/api/v1/cache', { method: 'DELETE' });
+        const data = await res.json();
+        showStatus(`Cache cleared (${data.entries_removed} cached entries removed). Next generation will run fresh.`, 'success');
+      } catch (err) {
+        showStatus('Error: ' + err.message, 'error');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadHistory);
+  </script>
+</body>
+</html>
+

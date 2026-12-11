@@ -1,0 +1,19 @@
+from youtube_bridge import create_youtube_source
+
+
+youtube_url = "https://youtu.be/BVP1EDKb6_g"
+
+youtube_transcript = transcript
+
+
+youtube_source = create_youtube_source(
+    youtube_url,
+    youtube_transcript
+)
+
+
+print("\nRESULT:")
+print(youtube_source["source_type"])
+print(youtube_source["video_id"])
+print(youtube_source["url"])
+print(youtube_source["content"][:300])
