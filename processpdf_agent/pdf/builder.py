@@ -764,8 +764,8 @@ def build_process_pdf(
     # --------------------------------------------------------
 
         branding = tutorial.get("_branding") or {}
-    document.company_name = _clean_text(branding.get("company_name", ""))
-    document.brand_color = _clean_text(branding.get("brand_color", ""))
+    document.company_name = _clean_text((tutorial.get("_branding") or {}).get("company_name", ""))
+    document.brand_color = _clean_text((tutorial.get("_branding") or {}).get("brand_color", ""))
     document.doc_mode = "sop" if tutorial.get("_sop_mode") else "tutorial"
     document.build(story)
 
@@ -786,4 +786,5 @@ __all__ = [
     "build_process_pdf",
     "ProcessPDFDocTemplate",
 ]
+
 
