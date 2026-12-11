@@ -8,9 +8,10 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+import traceback
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 from processpdf_agent.clients import Clients
@@ -115,6 +116,17 @@ def serve_ui() -> HTMLResponse:
         return HTMLResponse("<h1>ProcessPDF API Running</h1><p>Open <a href='/docs'>/docs</a></p>")
     return HTMLResponse(html_file.read_text(encoding="utf-8"))
 
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    tb_lines = traceback.format_exc().strip().splitlines()
+    last_trace = " | ".join(tb_lines[-4:]) if tb_lines else str(exc)
+    logger.exception("Unhandled server error on %s", request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"{type(exc).__name__}: {exc}", "trace": last_trace},
+    )
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
@@ -320,4 +332,5 @@ def get_sample_pdf(filename: str, inline: bool = False) -> FileResponse:
             "Content-Security-Policy": "frame-ancestors 'self'",
         },
     )
+
 
