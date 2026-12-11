@@ -47,6 +47,10 @@ app.add_middleware(
 class TopicRequest(BaseModel):
     topic: str
     query: str = ""
+    company_name: str = ""
+    doc_id: str = ""
+    doc_version: str = ""
+    brand_color: str = ""
 
 
 def _load_cache() -> dict[str, dict[str, Any]]:
@@ -332,5 +336,6 @@ def get_sample_pdf(filename: str, inline: bool = False) -> FileResponse:
             "Content-Security-Policy": "frame-ancestors 'self'",
         },
     )
+
 
 
