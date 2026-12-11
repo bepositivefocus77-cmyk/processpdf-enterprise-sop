@@ -49,11 +49,23 @@
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>ProcessPDF Enterprise SOP & Training Platform</h1>
-      <span class="badge">Citation-Backed AI Engine</span>
+    <div class="hero-banner" style="background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; border-radius:14px; padding:1.6rem 1.75rem; margin-bottom:1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem;">
+        <span style="background:rgba(255,255,255,0.14); color:#bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.7rem; border-radius:999px; letter-spacing:0.03em;">PROCESSPDF ENTERPRISE ENGINE</span>
+        <a href="https://github.com/bepositivefocus77-cmyk/processpdf-enterprise-sop" target="_blank" style="color:#93c5fd; font-size:0.82rem; font-weight:600; text-decoration:none;">GitHub & Architecture →</a>
+      </div>
+      <h1 style="margin:0 0 0.5rem 0; font-size:1.65rem; color:#fff; line-height:1.25;">Turn Raw Docs or Any Technical Topic into Citation-Backed SOPs in 30 Seconds</h1>
+      <p style="margin:0 0 1.1rem 0; color:#cbd5e1; font-size:0.94rem; line-height:1.5;">Stop spending hours formatting training manuals. ProcessPDF cross-references official documentation, generates workflow diagrams, and compiles audit-ready PDFs automatically.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.65rem; font-size:0.82rem;">
+        <div style="background:rgba(255,255,255,0.08); padding:0.65rem 0.8rem; border-radius:9px;"><b>Verified Citations</b><br><span style="color:#cbd5e1;">Step-level links to official docs</span></div>
+        <div style="background:rgba(255,255,255,0.08); padding:0.65rem 0.8rem; border-radius:9px;"><b>Auto Diagrams & Code</b><br><span style="color:#cbd5e1;">Flowcharts, tips & common pitfalls</span></div>
+        <div style="background:rgba(255,255,255,0.08); padding:0.65rem 0.8rem; border-radius:9px;"><b>Instant SHA-256 Cache</b><br><span style="color:#cbd5e1;">Zero-latency repeat generation</span></div>
+      </div>
+      <div id="sample-bar" style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid rgba(255,255,255,0.15); display:none; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <span style="font-size:0.8rem; font-weight:600; color:#e2e8f0;">Instant Sample PDFs:</span>
+        <div id="sample-chips" style="display:flex; flex-wrap:wrap; gap:0.45rem;"></div>
+      </div>
     </div>
-    <p class="sub">Transform internal documents into standardized SOPs or generate web-verified engineering guides with diagrams.</p>
 
     <div class="tabs">
       <button class="tab active" onclick="switchTab('sop', this)">Document → Enterprise SOP</button>
@@ -309,9 +321,32 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', loadHistory);
+        async function loadSamples() {
+      try {
+        const res = await fetch('/api/v1/samples');
+        const samples = await res.json();
+        if (!samples.length) return;
+        const bar = document.getElementById('sample-bar');
+        const chips = document.getElementById('sample-chips');
+        bar.style.display = 'flex';
+        chips.innerHTML = samples.map(s =>
+          `<button onclick="previewSample('${s.preview_url}', '${s.label}')" style="background:#ffffff; color:#0f172a; border:none; border-radius:999px; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:600; cursor:pointer;">📄 ${s.label} (${s.size_kb} KB)</button>`
+        ).join('');
+      } catch (e) {}
+    }
+
+    function previewSample(previewUrl, label) {
+      showStatus(`Previewing sample output: <b>${label}</b>`, 'success');
+      const frame = document.getElementById('pdf-preview');
+      frame.src = previewUrl;
+      frame.style.display = 'block';
+      frame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { loadSamples(); loadHistory(); });
   </script>
 </body>
 </html>
+
 
 

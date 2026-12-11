@@ -14,3 +14,5 @@ processpdf_assets/*
 !processpdf_assets/.gitkeep
 output_diagrams/*
 !output_diagrams/.gitkeep
+
+!samples/*.pdf

@@ -274,3 +274,41 @@ def clear_response_cache() -> dict[str, Any]:
     _save_cache({})
     return {"status": "cleared", "entries_removed": count}
 
+
+
+SAMPLES_DIR = Path("samples")
+
+
+@app.get("/api/v1/samples")
+def list_sample_files() -> list[dict[str, Any]]:
+    if not SAMPLES_DIR.exists():
+        return []
+    pdfs = sorted(SAMPLES_DIR.glob("*.pdf"))
+    return [
+        {
+            "filename": p.name,
+            "label": p.stem.replace("_", " "),
+            "preview_url": f"/api/v1/samples/{p.name}?inline=1",
+            "download_url": f"/api/v1/samples/{p.name}",
+            "size_kb": round(p.stat().st_size / 1024, 1),
+        }
+        for p in pdfs
+    ]
+
+
+@app.get("/api/v1/samples/{filename}")
+def get_sample_pdf(filename: str, inline: bool = False) -> FileResponse:
+    safe_name = Path(filename).name
+    target = SAMPLES_DIR.resolve() / safe_name
+    if not target.exists() or not target.is_file():
+        raise HTTPException(status_code=404, detail="Sample PDF not found.")
+
+    disposition = "inline" if inline else "attachment"
+    return FileResponse(
+        path=str(target),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'{disposition}; filename="{safe_name}"',
+            "Content-Security-Policy": "frame-ancestors 'self'",
+        },
+    )
